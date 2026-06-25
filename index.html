@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>روح الشام | طلبات الأونلاين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img src="images/logo.webp" class="app-logo" alt="logo">
+        <div class="app-title-box">
+            <h1>مطعم روح الشام</h1>
+            <div class="header-details">
+                <span dir="ltr" >📍 السنبلاوين - بجوار مقلة السنبلاوين الكبري</span>
+                <span dir="ltr">📞 01092892823 - 01060212348</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-slider" id="hero-slider"></div>
+    <div class="developer-credit" dir="rtl">
+        فكرة وتنفيذ : <span class="dev-name">Pro/Mohamed Helal</span>
+        <a class="dev-name phone-link" href="tel:01013809646" dir="ltr">01013809646___</a>
+    </div>
+    <nav class="category-nav" id="cat-nav"></nav>
+    <main class="menu-wrapper" id="menu-content"></main>
+
+    <div class="cart-wrapper" id="cart-wrapper">
+        <button class="cart-btn" onclick="openCheckout()">
+            <div class="cart-left">
+                <span class="cart-count" id="cart-count">0</span>
+                <span class="cart-text">إتمام الطلب</span>
+            </div>
+            <span class="cart-total"><span id="cart-total">0</span> ج.م</span>
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="checkout-overlay" onclick="closeCheckout(event)">
+        <div class="modal-centered" id="checkout-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">سلة الطلبات 🛒</h2>
+                <button class="close-modal-btn" onclick="closeCheckout(event, true)">✕</button>
+            </div>
+            
+            <div class="receipt-card" id="receipt-content"></div>
+
+            <div class="input-group">
+                <label>رقم الموبايل للتواصل</label>
+                <input type="tel" id="user-phone" class="modern-input" placeholder="">
+            </div>
+            
+            <div class="input-group">
+                <label>طريقة الاستلام</label>
+                <div class="delivery-toggle">
+                    <button type="button" class="del-btn active" id="btn-inside" onclick="setDeliveryType('inside', 20, 'داخل السنبلاوين')">داخل المدينة</button>
+                    <button type="button" class="del-btn" id="btn-pickup" onclick="setDeliveryType('pickup', 0, 'استلام من المطعم')">من الفرع</button>
+                    <button type="button" class="del-btn" id="btn-outside" onclick="setDeliveryType('outside', 0, 'قرى السنبلاوين')">القرى</button>
+                </div>
+                
+                <div id="villages-container" class="villages-container">
+                    <input type="text" id="village-search" class="village-search" placeholder="🔍 ابحث عن قريتك هنا..." onkeyup="filterVillages()">
+                    <div class="villages-list-wrapper">
+                        <ul id="villages-ul" class="villages-ul"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group" id="address-group">
+                <label>العنوان بالتفصيل</label>
+                <textarea id="user-address" class="modern-input" rows="2" placeholder="الشارع، العمارة، الدور، علامة مميزة..."></textarea>
+            </div>
+
+            <button class="checkout-btn" onclick="sendOrder()">تأكيد وإرسال للواتساب 💬</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
